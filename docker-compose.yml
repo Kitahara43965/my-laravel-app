@@ -4,7 +4,6 @@ services:
   app:
     build:
       context: ./docker/php
-    container_name: laravel_app
     volumes:
       - ./src:/var/www
     working_dir: /var/www
@@ -13,7 +12,6 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: laravel_nginx
     ports:
       - "80:80"
     volumes:
@@ -24,7 +22,6 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: laravel_db
     restart: always
     environment:
       MYSQL_DATABASE: laravel
@@ -47,7 +44,6 @@ services:
 
   mailhog:
     image: mailhog/mailhog
-    container_name: mailhog
     ports:
       - "8025:8025" # Web UI
       - "1025:1025" # SMTP
